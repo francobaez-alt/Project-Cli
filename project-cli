@@ -1,29 +1,31 @@
 #!/usr/bin/env bash
 
+source "$(dirname "$0")/utils/colors.sh"
+
 case "$1" in
 
     new)
-        echo "Crear proyecto"
+        echo -e  "${GREEN}✔  Crear proyecto${NC}"
 
         case "$2" in
             api)
-                echo "Crear Api"
+                echo -e  "${GREEN}✔  Crear Api${NC}"
                 ;;
             console)
-                echo "Crear consola"
+                echo -e  "${GREEN}✔  Crear Console${NC}"
                 ;;
             clean)
-                echo "Crear Clean Architecture"
+                echo -e  "${GREEN}✔  Crear Clean Architecture${NC}"
                 ;;
         esac
         ;;
     git)
-        echo "Comandos git"
+        echo -e  "${GREEN}✔  Comandos git${NC}"
         ;;
     help)
-        echo "Ayuda"
+        echo -e  "${YELLOW}ℹ  Help${NC}"
         ;;
     *)
-        echo "Comando no reconocido"
+        echo -e  "${RED}✖  Invalid  Command${NC}"
         ;;
 esac
