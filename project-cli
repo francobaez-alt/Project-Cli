@@ -1,29 +1,29 @@
 #!/usr/bin/env bash
 
-case "$1" in
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+
+source "$SCRIPT_DIR/utils/colors.sh"
+source "$SCRIPT_DIR/utils/context.sh" "$@"
+
+
+case "$COMMAND" in
 
     new)
-        echo "Crear proyecto"
+        source "$SCRIPT_DIR/commands/new.sh"
+        ;;
 
-        case "$2" in
-            api)
-                echo "Crear Api"
-                ;;
-            console)
-                echo "Crear consola"
-                ;;
-            clean)
-                echo "Crear Clean Architecture"
-                ;;
-        esac
-        ;;
     git)
-        echo "Comandos git"
+        source "$SCRIPT_DIR/commands/git.sh"
         ;;
+
     help)
-        echo "Ayuda"
+        source "$SCRIPT_DIR/commands/help.sh"
         ;;
+
     *)
-        echo "Comando no reconocido"
+        echo -e "${RED}✖ Comando inválido${NC}"
         ;;
+
 esac
