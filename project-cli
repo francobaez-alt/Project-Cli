@@ -1,5 +1,29 @@
 #!/usr/bin/env bash
 
-echo "Comando: $1"
-echo "Tipo: $2"
-echo "Nombre: $3"
+case "$1" in
+
+    new)
+        echo "Crear proyecto"
+
+        case "$2" in
+            api)
+                echo "Crear Api"
+                ;;
+            console)
+                echo "Crear consola"
+                ;;
+            clean)
+                echo "Crear Clean Architecture"
+                ;;
+        esac
+        ;;
+    git)
+        echo "Comandos git"
+        ;;
+    help)
+        echo "Ayuda"
+        ;;
+    *)
+        echo "Comando no reconocido"
+        ;;
+esac
