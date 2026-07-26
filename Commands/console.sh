@@ -2,6 +2,7 @@
 
 echo -e "${GREEN}✔ Crear proyecto Console${NC}"
 
-PROJECT_NAME="$3"
-
 echo "Proyecto: $PROJECT_NAME"
+
+echo "Ubicación:"
+echo "$PROJECTS_DIR/$PROJECT_NAME"

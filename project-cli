@@ -1,18 +1,29 @@
 #!/usr/bin/env bash
 
-source "$(dirname "$0")/utils/colors.sh"
 
-case "$1" in
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+
+source "$SCRIPT_DIR/utils/colors.sh"
+source "$SCRIPT_DIR/utils/context.sh" "$@"
+
+
+case "$COMMAND" in
+
     new)
-        source "$(dirname "$0")/commands/new.sh"
+        source "$SCRIPT_DIR/commands/new.sh"
         ;;
+
     git)
-        source "$(dirname "$0")/commands/git.sh"
+        source "$SCRIPT_DIR/commands/git.sh"
         ;;
+
     help)
-        source "$(dirname "$0")/commands/help.sh"
+        source "$SCRIPT_DIR/commands/help.sh"
         ;;
+
     *)
         echo -e "${RED}✖ Comando inválido${NC}"
         ;;
+
 esac
