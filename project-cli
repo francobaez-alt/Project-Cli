@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+echo "Comando: $1"
+echo "Tipo: $2"
+echo "Nombre: $3"
