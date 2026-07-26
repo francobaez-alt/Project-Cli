@@ -3,29 +3,16 @@
 source "$(dirname "$0")/utils/colors.sh"
 
 case "$1" in
-
     new)
-        echo -e  "${GREEN}✔  Crear proyecto${NC}"
-
-        case "$2" in
-            api)
-                echo -e  "${GREEN}✔  Crear Api${NC}"
-                ;;
-            console)
-                echo -e  "${GREEN}✔  Crear Console${NC}"
-                ;;
-            clean)
-                echo -e  "${GREEN}✔  Crear Clean Architecture${NC}"
-                ;;
-        esac
+        source "$(dirname "$0")/commands/new.sh"
         ;;
     git)
-        echo -e  "${GREEN}✔  Comandos git${NC}"
+        source "$(dirname "$0")/commands/git.sh"
         ;;
     help)
-        echo -e  "${YELLOW}ℹ  Help${NC}"
+        source "$(dirname "$0")/commands/help.sh"
         ;;
     *)
-        echo -e  "${RED}✖  Invalid  Command${NC}"
+        echo -e "${RED}✖ Comando inválido${NC}"
         ;;
 esac
